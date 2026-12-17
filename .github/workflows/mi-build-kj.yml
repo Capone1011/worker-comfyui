@@ -1,7 +1,7 @@
 name: Mi build de worker-comfyui CON nodos (Krea 2 + KJNodes)
 
 # HERMANO de `mi-build.yml`, y a proposito UNO APARTE (Pedro, 2026-09-03: «hay que hacerlo sin
-# que afecte a v8 y v9»). Este publica SOLO la etiqueta que le digas (por defecto `0.29.0-kj`):
+# que afecte a v8 y v9»). Este publica SOLO la etiqueta que le digas (por defecto `0.34.0-kj`):
 # nunca toca `0.29.0-base` ni `latest`, que son las que usan las plantillas de hoy. Asi la
 # plantilla de k2 se cambia a la etiqueta nueva y, si algo va mal, se vuelve a la vieja en un clic.
 #
@@ -10,13 +10,16 @@ name: Mi build de worker-comfyui CON nodos (Krea 2 + KJNodes)
 # 03-09 con un grafo minimo: «Node 'Krea2PromptWeight' not found») y los nodos NO se pueden
 # poner por el volumen de red (guia oficial: «not suitable for installing custom nodes»).
 
+# ComfyUI 0.34.0 (17-12-2026): las etiquetas por defecto pasan a `0.34.0-*`. Las `0.29.0-*` ya
+# publicadas NO se pisan: las plantillas siguen en ellas hasta que se cambien a mano.
+
 on:
   workflow_dispatch:
     inputs:
       comfyui_version:
         description: "Version de ComfyUI a instalar"
         required: true
-        default: "0.29.0"
+        default: "0.34.0"
         type: string
       nodos:
         description: "Nodos del registro Comfy a instalar, separados por espacio"
@@ -26,7 +29,7 @@ on:
       etiqueta:
         description: "Etiqueta de la imagen (NUNCA la -base que usan las plantillas de hoy)"
         required: true
-        default: "0.29.0-kj"
+        default: "0.34.0-kj"
         type: string
 
 jobs:
